@@ -55,7 +55,7 @@ Date: {today.isoformat()}
 Theme Pillar: {pillar}
 Angle: {angle}
 
-Write a complete 10-to-12-minute solo podcast episode script (~1,300 to 1,600 words) suitable for direct text-to-speech narration (no stage directions, no bracketed cues like [pause] or [music], no markdown symbols).
+Write a complete 10-to-12-minute solo podcast episode script (~150 words) suitable for direct text-to-speech narration (no stage directions, no bracketed cues like [pause] or [music], no markdown symbols).
 
 Return ONLY a valid JSON object with these exact keys:
 {{
