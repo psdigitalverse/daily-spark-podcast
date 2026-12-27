@@ -33,7 +33,7 @@ jobs:
       - name: Install Python Dependencies (CPU-only)
         run: |
           python -m pip install --upgrade pip
-          pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu
+          pip install --no-cache-dir torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
           pip install --no-cache-dir "kokoro>=0.9.4" soundfile numpy google-genai requests
 
       - name: Run Podcast Generator
