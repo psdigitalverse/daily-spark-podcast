@@ -2,54 +2,41 @@ name: Daily Spark Podcast Pipeline
 
 on:
   schedule:
-    # 10:00 AM UTC = 5:00 AM EST / 2:00 AM PST (US morning commute)
-    - cron: '0 10 * * *'
-  workflow_dispatch: # Allows manual test runs from the Actions tab
+    - cron: "0 10 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
-  build-and-publish:
+  generate:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout Repository
+      - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: "3.11"
 
-      - name: Install System Dependencies (FFmpeg & eSpeak)
+      - name: Install system dependencies
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg espeak-ng
+
+      - name: Install Python dependencies
         run: |
-          sudo apt-get update
-          sudo apt-get install -y ffmpeg espeak-ng
-
-      - name: Cache Hugging Face Models (Kokoro-82M)
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/huggingface
-          key: hf-kokoro-82m-v1
-
-      - name: Install Python Dependencies (CPU-only)
-        run: |
-          python -m pip install --upgrade pip
-          pip install --no-cache-dir torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
-          pip install --no-cache-dir "kokoro>=0.9.4" soundfile numpy google-genai requests
+          pip install --upgrade pip
+          pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install kokoro soundfile numpy google-genai
 
       - name: Run Podcast Generator
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          BUZZSPROUT_API_TOKEN: ${{ secrets.BUZZSPROUT_API_TOKEN }}
-          BUZZSPROUT_PODCAST_ID: ${{ secrets.BUZZSPROUT_PODCAST_ID }}
         run: python generate_podcast.py
 
-      - name: Upload Generated Artifacts (Episode & Teaser)
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: daily-spark-episode-${{ github.run_id }}
-          path: |
-            daily_spark_episode.mp3
-            daily_spark_teaser.mp3
-            episode_metadata.json
-          retention-days: 7
+      - name: Commit and publish episode to GitHub Pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/
+          git diff --staged --quiet || (git commit -m "Publish Daily Spark episode $(date -u +%Y-%m-%d)" && git push)
