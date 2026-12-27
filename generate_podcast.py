@@ -17,7 +17,7 @@ BUZZSPROUT_API_TOKEN = os.environ["BUZZSPROUT_API_TOKEN"]
 BUZZSPROUT_PODCAST_ID = os.environ["BUZZSPROUT_PODCAST_ID"]
 
 GEMINI_MODEL = "gemini-3.5-flash-lite"
-KOKORO_VOICE = "af_heart"  # Options: 'af_heart', 'af_bella', 'am_michael', 'am_fenrir', 'bm_george'
+KOKORO_VOICE = "am_michael"  # Options: 'af_heart', 'af_bella', 'am_michael', 'am_fenrir', 'bm_george'
 KOKORO_LANG = "a"          # 'a' = American English, 'b' = British English
 KOKORO_SPEED = 1.0
 
