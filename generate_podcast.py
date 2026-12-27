@@ -173,7 +173,7 @@ def mix_audio_with_ducking(voice_wav: str, music_mp3: str, output_mp3: str):
             "-stream_loop", "-1", "-i", music_mp3,
             "-filter_complex",
             (
-                "[1:a]volume=0.18[music];"
+                "[1:a]volume=0.12[music];"
                 "[music][0:a]sidechaincompress=threshold=0.02:ratio=6:attack=50:release=400[ducked];"
                 "[0:a][ducked]amix=inputs=2:duration=first:dropout_transition=2[out]"
             ),
