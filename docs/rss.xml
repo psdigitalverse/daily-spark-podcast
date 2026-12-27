@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">
+  <channel>
+    <title>Daily Spark</title>
+    <link>https://psdigitalverse.github.io/daily-spark-podcast</link>
+    <language>en-us</language>
+    <description>Daily behavioral science, mindset, and high-performance strategies for ambitious minds. Think sharper. Act bolder. Every morning. Disclosure: This podcast uses AI-generated narration and scripting tools to produce daily episodes.</description>
+    <itunes:author>Daily Spark</itunes:author>
+    <itunes:summary>Daily behavioral science, mindset, and high-performance strategies for ambitious minds. Think sharper. Act bolder. Every morning. Disclosure: This podcast uses AI-generated narration and scripting tools to produce daily episodes.</itunes:summary>
+    <itunes:owner>
+      <itunes:name>Daily Spark</itunes:name>
+      <itunes:email>psdigitalverse@gmail.com</itunes:email>
+    </itunes:owner>
+    <itunes:image href="https://psdigitalverse.github.io/daily-spark-podcast/cover.jpg" />
+    <itunes:category text="Health &amp; Fitness">
+      <itunes:category text="Mental Health" />
+    </itunes:category>
+    <itunes:explicit>false</itunes:explicit>
+    <item>
+      <title>Why Your Brain Rejects Rest (And How to Fix It)</title>
+      <description>We've been sold a lie that burnout is the price of ambition, treating our energy like an infinite credit line until we hit a wall of apathy. But sustainable high performance doesn't require sacrificing your health, your presence, or your joy. What if the most productive thing you could do today is completely rethink how you work?
+
+Disclosure: This episode features AI-generated narration and scripting.</description>
+      <itunes:summary>We've been sold a lie that burnout is the price of ambition, treating our energy like an infinite credit line until we hit a wall of apathy. But sustainable high performance doesn't require sacrificing your health, your presence, or your joy. What if the most productive thing you could do today is completely rethink how you work?
+
+Disclosure: This episode features AI-generated narration and scripting.</itunes:summary>
+      <enclosure url="https://psdigitalverse.github.io/daily-spark-podcast/episodes/daily_spark_2026-12-27.mp3" length="10548908" type="audio/mpeg" />
+      <guid isPermaLink="false">https://psdigitalverse.github.io/daily-spark-podcast/episodes/daily_spark_2026-12-27.mp3</guid>
+      <pubDate>Sun, 27 Dec 2026 15:45:19 +0000</pubDate>
+      <itunes:duration>879</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+  </channel>
+</rss>
