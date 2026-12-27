@@ -2,16 +2,16 @@ name: Daily Spark Podcast Pipeline
 
 on:
   schedule:
-    # Runs daily at 06:00 AM IST (00:30 UTC)
-    - cron: '30 0 * * *'
+    # 10:00 AM UTC = 5:00 AM EST / 2:00 AM PST (US morning commute)
+    - cron: '0 10 * * *'
   workflow_dispatch: # Allows manual test runs from the Actions tab
 
 jobs:
-  generate-and-publish:
+  build-and-publish:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout Repository
         uses: actions/checkout@v4
 
       - name: Set up Python
@@ -19,24 +19,37 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Install FFmpeg
-        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Install System Dependencies (FFmpeg & eSpeak)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg espeak-ng
 
-      - name: Generate and publish episode
+      - name: Cache Hugging Face Models (Kokoro-82M)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-kokoro-82m-v1
+
+      - name: Install Python Dependencies (CPU-only)
+        run: |
+          python -m pip install --upgrade pip
+          pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu
+          pip install --no-cache-dir "kokoro>=0.9.4" soundfile numpy google-genai requests
+
+      - name: Run Podcast Generator
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
-          ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
           BUZZSPROUT_API_TOKEN: ${{ secrets.BUZZSPROUT_API_TOKEN }}
           BUZZSPROUT_PODCAST_ID: ${{ secrets.BUZZSPROUT_PODCAST_ID }}
         run: python generate_podcast.py
 
-      - name: Upload 30-second teaser artifact
+      - name: Upload Generated Artifacts (Episode & Teaser)
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: daily-spark-teaser
+          name: daily-spark-episode-${{ github.run_id }}
           path: |
-            teaser_30s.mp3
+            daily_spark_episode.mp3
+            daily_spark_teaser.mp3
             episode_metadata.json
           retention-days: 7
