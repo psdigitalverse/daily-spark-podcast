@@ -17,8 +17,8 @@ BUZZSPROUT_API_TOKEN = os.environ["BUZZSPROUT_API_TOKEN"]
 BUZZSPROUT_PODCAST_ID = os.environ["BUZZSPROUT_PODCAST_ID"]
 
 GEMINI_MODEL = "gemini-3.5-flash-lite"
-KOKORO_VOICE = "am_michael"  # Options: 'af_heart', 'af_bella', 'am_michael', 'am_fenrir', 'bm_george'
-KOKORO_LANG = "a"          # 'a' = American English, 'b' = British English
+KOKORO_VOICE = "am_michael"  # Male options: 'am_michael', 'am_fenrir', 'bm_george' (set KOKORO_LANG='b')
+KOKORO_LANG = "a"            # 'a' = American English, 'b' = British English
 KOKORO_SPEED = 1.0
 
 BACKGROUND_MUSIC = "background_music.mp3"
@@ -53,30 +53,38 @@ You are the head writer and host of "Daily Spark," a top-ranked American daily m
 Write a complete, word-for-word spoken script for today's episode ({today_date}).
 - Theme / Pillar: {pillar}
 - Specific Angle: {angle}
-- Target Length: 1,500 to 1,700 words (approx. 10 to 12 minutes spoken at a natural pace).
-- Target Audience: Ambitious global and US listeners (commuters, professionals, builders, and parents) dealing with real-world pressure, career pivots, burnout, and focus.
+- Target Length: 3,400 to 3,700 words (approx. 24 to 26 minutes spoken at a natural pace). Do NOT rush or summarize—develop the story, psychology, and practical examples thoroughly.
+- Target Audience: Ambitious US and global listeners (commuters, professionals, builders, and parents) dealing with real-world pressure, career pivots, burnout, and focus.
 
-STRICT STRUCTURAL REQUIREMENTS:
-1. THE 15-SECOND COLD OPEN (No fluff):
-   Start immediately in the middle of a sharp, relatable moment, counter-intuitive insight, or tension point.
+STRICT 4-ACT STRUCTURAL REQUIREMENTS:
+1. ACT 1 — THE COLD OPEN & MODERN TENSION (approx. 400–500 words):
+   Start immediately in the middle of a sharp, relatable moment, counter-intuitive insight, or high-stakes scenario.
    NEVER start with "Welcome back to Daily Spark," "Good morning everyone," or "Today we are going to talk about..."
-   After the 2-3 sentence hook, add a brief, punchy show intro: "This is Daily Spark."
+   After the 2–3 sentence hook, add a brief, punchy show intro: "This is Daily Spark."
+   Then unpack why this modern problem (burnout, distraction, hesitation, or plateauing) hits ambitious people so hard today.
 
-2. GROUNDED STORYTELLING & PSYCHOLOGY:
-   Anchor the episode in ONE concrete, real-world historical anecdote, scientific study, or behavioral psychology framework (e.g., cognitive reframing, inversion, loss aversion, habit stacking, Stoic dichotomy of control). No vague clichés or empty hype.
+2. ACT 2 — THE REAL-WORLD STORY / CASE STUDY (approx. 1,000–1,100 words):
+   Anchor the episode in ONE detailed, real-world historical anecdote, scientific study, or notable case study with concrete names, setting, tension, and stakes.
+   Build narrative momentum before revealing how the situation resolved.
 
-3. AMERICAN CONVERSATIONAL CADENCE (Optimized for Kokoro-82M TTS):
-   - Write strictly for the ear, not the eye. Use natural American English and contractions (you're, don't, it's, we'll, that's).
-   - Keep sentences short and punchy (8-18 words on average) so text-to-speech pacing breathes naturally.
-   - Vary rhythm: mix crisp 4-word lines for emphasis with smooth explanatory sentences.
-   - Spell out awkward abbreviations or symbols as spoken words ("percent" instead of "%", "dollars" instead of "$", "versus" instead of "vs.").
+   At the end of Act 2 (roughly the 8-minute mark), write a smooth narrative transition followed by a blank line and the exact marker: [AD_BREAK]
 
-4. CLEAN CHAPTER BREAK (Future Ad Slot):
-   Roughly halfway through the script, insert a natural narrative transition followed by a blank line and the exact marker: [AD_BREAK]
-   Then continue smoothly into the practical breakdown.
+3. ACT 3 — THE BEHAVIORAL SCIENCE FRAMEWORK (approx. 1,100–1,200 words):
+   Break down the psychology or mental model behind why the story unfolded that way (e.g., cognitive reframing, inversion, loss aversion, habit stacking, Stoic dichotomy of control).
+   Organize this into 3 concrete, memorable lessons—illustrating each with an everyday workplace, relationship, or personal-finance example so there is zero fluff.
 
-5. THE 5-MINUTE ACTIONABLE TAKEAWAY:
-   End with one concrete, specific 5-minute action step the listener can execute today (during their commute, at their desk, or before bed). Close with a calm, memorable one-line sign-off.
+   At the end of Act 3 (roughly the 16-minute mark), write a smooth narrative transition followed by a blank line and the exact marker: [AD_BREAK]
+
+4. ACT 4 — PRACTICAL APPLICATION & 5-MINUTE CHALLENGE (approx. 800–900 words):
+   Walk the listener step-by-step through how to apply this framework today—on their commute, at their desk, or before bed.
+   Anticipate the #1 obstacle or excuse that trips people up and show how to counter it.
+   End with one specific 5-minute action challenge for today and a calm, memorable one-line sign-off.
+
+AMERICAN CONVERSATIONAL CADENCE (Optimized for Kokoro-82M TTS):
+- Write strictly for the ear, not the eye. Use natural American English and contractions (you're, don't, it's, we'll, that's).
+- Keep sentences short and punchy (8–18 words on average) so text-to-speech pacing breathes naturally.
+- Vary rhythm: mix crisp 4-word lines for emphasis with smooth explanatory sentences.
+- Spell out awkward abbreviations or symbols as spoken words ("percent" instead of "%", "dollars" instead of "$", "versus" instead of "vs.").
 
 FORMATTING RULES:
 - Output ONLY the spoken narration script.
@@ -121,7 +129,7 @@ Script excerpt:
 
 
 def generate_voiceover(script_text: str, output_wav: str = VOICEOVER_WAV):
-    """Generates voiceover on CPU using Kokoro-82M (Apache 2.0) and handles [AD_BREAK]."""
+    """Generates voiceover on CPU using Kokoro-82M (Apache 2.0) and handles multiple [AD_BREAK] markers."""
     pipeline = KPipeline(lang_code=KOKORO_LANG)
     audio_chunks = []
 
@@ -145,7 +153,7 @@ def generate_voiceover(script_text: str, output_wav: str = VOICEOVER_WAV):
     full_audio = np.concatenate(audio_chunks)
     sf.write(output_wav, full_audio, 24000)
     duration_sec = len(full_audio) / 24000
-    print(f"✅ Saved voiceover to {output_wav} ({duration_sec:.1f}s)")
+    print(f"✅ Saved voiceover to {output_wav} ({duration_sec:.1f}s / {duration_sec / 60:.1f} min)")
     return output_wav, duration_sec
 
 
@@ -165,7 +173,7 @@ def mix_audio_with_ducking(voice_wav: str, music_mp3: str, output_mp3: str):
             "-stream_loop", "-1", "-i", music_mp3,
             "-filter_complex",
             (
-                "[1:a]volume=0.12[music];"
+                "[1:a]volume=0.18[music];"
                 "[music][0:a]sidechaincompress=threshold=0.02:ratio=6:attack=50:release=400[ducked];"
                 "[0:a][ducked]amix=inputs=2:duration=first:dropout_transition=2[out]"
             ),
@@ -222,10 +230,4 @@ def main():
 
     script_text, metadata = generate_script_and_metadata(client, pillar, angle, today_date)
     voice_wav, _ = generate_voiceover(script_text, VOICEOVER_WAV)
-    mix_audio_with_ducking(voice_wav, BACKGROUND_MUSIC, OUTPUT_MP3)
-    create_teaser(OUTPUT_MP3, TEASER_MP3, duration=30)
-    upload_to_buzzsprout(OUTPUT_MP3, metadata)
-
-
-if __name__ == "__main__":
-    main()
+    mix_audio_with_ducking(voice_wav, BACKGROUND
